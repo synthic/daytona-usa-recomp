@@ -1,8 +1,8 @@
-# Daytona USA
+# Daytona USA Recompiled
 
 ***ROLLING START!!***
 
-Static recompilation of Daytona USA (XBLA) for modern PCs built using [ReXGlue](https://github.com/rexglue/rexglue-sdk).
+Static recompilation of **Daytona USA (XBLA)** for modern PCs built using [ReXGlue](https://github.com/rexglue/rexglue-sdk).
 
 Created by Doomaholic.
 
