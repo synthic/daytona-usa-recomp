@@ -14,6 +14,7 @@ include(generated/rexglue.cmake)
 set(DAYTONA_SOURCES
     src/main.cpp
     src/overrides.cpp
+    src/settings.cpp
 )
 
 if(WIN32)

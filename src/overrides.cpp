@@ -1,3 +1,4 @@
+#include <bit>
 #include <cstdint>
 
 #include <rex/hook.h>
@@ -5,6 +6,47 @@
 #include "generated/default/Daytona_init.h"
 
 constexpr uint64_t kD3DLockNoOverwrite = 0x1000;
+
+constexpr uintptr_t kProjectionStack = 0x825582A8;
+constexpr uintptr_t kProjectionDirty = 0x825582B8;
+
+constexpr int kClipX[] = {0, 16, 32, 48};
+constexpr float kHorizontalScale = 16.0f / 21.0f;
+
+// Change aspect ratio to 21:9 if ultrawide mode is enabled
+
+bool final_blit = false;
+
+REXCVAR_DECLARE(bool, ultrawide);
+
+REX_HOOK_RAW(sub_8212EC98) {
+  if (final_blit || !REXCVAR_GET(ultrawide)) {
+    __imp__sub_8212EC98(ctx, base);
+    return;
+  }
+
+  uint32_t top = REX_LOAD_U32(kProjectionStack);
+  uint32_t saved[4];
+
+  for (int i = 0; i < 4; ++i) {
+    saved[i] = REX_LOAD_U32(top + kClipX[i]);
+    float scaled = std::bit_cast<float>(saved[i]) * kHorizontalScale;
+    REX_STORE_U32(top + kClipX[i], std::bit_cast<uint32_t>(scaled));
+  }
+
+  __imp__sub_8212EC98(ctx, base);
+
+  for (int i = 0; i < 4; ++i) {
+    REX_STORE_U32(top + kClipX[i], saved[i]);
+  }
+}
+
+REX_HOOK_RAW(sub_821B7748) {
+  final_blit = true;
+  __imp__sub_821B7748(ctx, base);
+  final_blit = false;
+  REX_STORE_U8(kProjectionDirty, 1);
+}
 
 // Unset D3DLOCK_NOOVERWRITE flag when updating graphics buffers to prevent texture corruption
 

@@ -41,7 +41,7 @@ If you would prefer to play with a keyboard, do the following:
 
 Achievements are tracked and they can be viewed by pressing <kbd>F7</kbd> while the game is open.
 
-### Display Options
+### Display Resolution
 
 The game renders natively at a resolution of 1080p. If your display supports higher resolutions, add the following options to your config file:
 
@@ -57,6 +57,15 @@ resolution_scale = 2
 ```
 resolution = "2160p"
 resolution_scale = 3
+```
+
+### Aspect Ratio
+
+Support for 21:9 ultrawide displays is experimental. Expect some graphical glitches. To enable it, add the option to your config file along with your exact resolution:
+
+```
+resolution = "2560x1080"
+ultrawide = true
 ```
 
 ## Building
