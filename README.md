@@ -43,7 +43,7 @@ Achievements are tracked and they can be viewed by pressing <kbd>F7</kbd> while 
 
 ### Display Resolution
 
-The game renders natively at a resolution of 1080p. If your display supports higher resolutions, add the following options to your config file:
+The game renders at a native resolution of 1080p. If your display supports higher resolutions, add the following options to your config file:
 
 #### 1440p
 
@@ -61,7 +61,7 @@ resolution_scale = 3
 
 ### Aspect Ratio
 
-Support for 21:9 ultrawide displays is experimental. Expect some graphical glitches. To enable it, add the option to your config file along with your exact resolution:
+Support for 21:9 ultrawide displays is experimental. Expect some graphical glitches. To enable it, add the option to your config file along with your full resolution:
 
 ```
 resolution = "2560x1080"
