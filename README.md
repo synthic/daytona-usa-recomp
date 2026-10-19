@@ -64,7 +64,7 @@ resolution_scale = 3
 Support for 21:9 ultrawide displays is experimental. Expect some graphical glitches. To enable it, add the option to your config file along with your full resolution:
 
 ```
-resolution = "2560x1080"
+resolution = "2520x1080"
 ultrawide = true
 ```
 
