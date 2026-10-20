@@ -16,7 +16,12 @@ class DaytonaApp : public rex::ReXApp {
 
   void OnPreSetup(rex::RuntimeConfig& config) override {
     config.gpu_plugin = "xenos";
+
     rex::cvar::SetFlagByName("license_mask", "1");
+
+    if (!rex::cvar::HasNonDefaultValue("resolution")) {
+      rex::cvar::SetFlagByName("resolution", "1080p");
+    }
   }
 
   void OnConfigurePaths(rex::PathConfig& paths) override {
