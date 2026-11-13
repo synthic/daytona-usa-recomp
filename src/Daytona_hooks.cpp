@@ -1,9 +1,8 @@
-#include <bit>
-#include <cstdint>
+// Daytona - ReXGlue Recompiled Project
 
-#include <rex/hook.h>
+#include <rex/ui/ui_system.h>
 
-#include "generated/default/Daytona_init.h"
+#include "generated/default/Daytona_funcs.h"
 
 constexpr uint64_t kD3DLockNoOverwrite = 0x1000;
 
@@ -11,17 +10,28 @@ constexpr uintptr_t kProjectionStack = 0x825582A8;
 constexpr uintptr_t kProjectionDirty = 0x825582B8;
 
 constexpr int kClipX[] = {0, 16, 32, 48};
-constexpr float kHorizontalScale = 16.0f / 21.0f;
 
-// Change aspect ratio to 21:9 if ultrawide mode is enabled
+// Expand clip space for ultrawide aspect ratios
 
 bool final_blit = false;
-
-REXCVAR_DECLARE(bool, ultrawide);
+float horizontal_scale = 1.0f;
 
 REX_HOOK_RAW(sub_8212EC98) {
-  // Bypass hook if final blit has started or ultrawide mode is disabled
-  if (final_blit || !REXCVAR_GET(ultrawide)) {
+  auto* ui = REX_INTERFACE(rex::ui::IUISystem);
+  std::string aspect_ratio = ui->GetSettings().aspect_ratio.Get();
+
+  // Set horizontal scale factor based on aspect ratio setting
+  if (aspect_ratio == "21:9") {
+    horizontal_scale = 16.0f / 21.0f;
+  } else if (aspect_ratio == "32:9") {
+    horizontal_scale = 16.0f / 32.0f;
+  } else {
+    __imp__sub_8212EC98(ctx, base);
+    return;
+  }
+
+  // Bypass hook if final blit has started
+  if (final_blit) {
     __imp__sub_8212EC98(ctx, base);
     return;
   }
@@ -32,7 +42,7 @@ REX_HOOK_RAW(sub_8212EC98) {
   // Scale projection matrix by the horizontal scale factor
   for (int i = 0; i < 4; ++i) {
     saved[i] = REX_LOAD_U32(top + kClipX[i]);
-    float scaled = std::bit_cast<float>(saved[i]) * kHorizontalScale;
+    float scaled = std::bit_cast<float>(saved[i]) * horizontal_scale;
     REX_STORE_U32(top + kClipX[i], std::bit_cast<uint32_t>(scaled));
   }
 

@@ -33,7 +33,7 @@ An XInput gamepad is recommended and will work out of the box.
 If you would prefer to play with a keyboard, do the following:
 
 1. Press <kbd>F4</kbd> to open the settings dialog.
-2. Enable `mnk_mode`.
+2. Enable `hid.mnk_mode`.
 3. Set up your desired key binds.
 4. Click "Save to config".
 
@@ -48,24 +48,33 @@ The game renders at a native resolution of 1080p. If your display supports highe
 #### 1440p
 
 ```
-resolution = "1440p"
-resolution_scale = 2
+[ui]
+resolution = '1440p'
+
+[gpu]
+resolution_scale_x = 2
+resolution_scale_y = 2
 ```
 
 #### 2160p
 
 ```
-resolution = "2160p"
-resolution_scale = 3
+[ui]
+resolution = '2160p'
+
+[gpu]
+resolution_scale_x = 3
+resolution_scale_y = 3
 ```
 
 ### Aspect Ratio
 
-Support for 21:9 ultrawide displays is experimental. Expect some graphical glitches. To enable it, add the option to your config file along with your full resolution:
+Support for ultrawide displays is experimental, expect some graphical glitches. To enable it, specify the aspect ratio and a matching resolution in your config file:
 
 ```
-resolution = "2520x1080"
-ultrawide = true
+[ui]
+aspect_ratio = '21:9'
+resolution = '2520x1080'
 ```
 
 ## Building
@@ -81,13 +90,13 @@ ultrawide = true
 ### Windows
 
 ```
-cmake --preset win-amd64-release
+cmake --preset win-amd64
 cmake --build --preset win-amd64-release
 ```
 
 ### Linux
 
 ```
-cmake --preset linux-amd64-release
+cmake --preset linux-amd64
 cmake --build --preset linux-amd64-release
 ```
