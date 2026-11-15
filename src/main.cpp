@@ -16,10 +16,10 @@ class DaytonaApp : public rex::app::TitleApp {
     auto& title = GetTitleRuntime().GetTitlePaths();
     auto& ui = GetUI().GetSettings();
 
-    (void)kernel.license_mask.Set(1);
-    (void)title.game_root.Set("{app.root}/assets");
-    (void)ui.resolution.Set("1080p");
-    (void)ui.title.Set("Daytona USA");
+    REX_TRY_VOID(kernel.license_mask.Set(1));
+    REX_TRY_VOID(title.game_root.Set("{app.root}/assets"));
+    REX_TRY_VOID(ui.resolution.Set("1080p"));
+    REX_TRY_VOID(ui.title.Set("Daytona USA"));
 
     return rex::Ok();
   }
