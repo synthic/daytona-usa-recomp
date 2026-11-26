@@ -79,7 +79,7 @@ resolution = '2520x1080'
 
 ## Building
 
-1. Install the [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk/wiki/Getting-Started).
+1. Install the [ReXGlue SDK](https://docs.rexglue.com/getting-started).
 2. Clone the repository.
 3. Extract the package file into a folder named `assets` and verify that it contains `default.xex`.
 4. Run the following commands based on your platform.
