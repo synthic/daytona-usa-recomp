@@ -84,9 +84,6 @@ resolution = '2520x1080'
 3. Extract the package file into a folder named `assets` and verify that it contains `default.xex`.
 4. Run the following commands based on your platform.
 
-> [!NOTE]
-> You may need to run the first command again once the code generation step has been completed.
-
 ### Windows
 
 ```

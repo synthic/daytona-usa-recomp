@@ -81,6 +81,9 @@ REX_HOOK_RAW(sub_822217D0) {
   __imp__sub_822217D0(ctx, base);
 }
 
-// Disable native achievements UI
+// Replace native achievements UI
 
-REX_STUB(sub_821F2AD0)
+REX_HOOK_RAW(sub_821F2AD0) {
+  auto* ui = REX_INTERFACE(rex::ui::IUISystem);
+  ui->ShowOverlay("achievements", true);
+}
