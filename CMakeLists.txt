@@ -11,7 +11,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if (REXSDK_DIR)
   add_subdirectory("${REXSDK_DIR}" rexglue-sdk)
 else ()
-  find_package(rexglue 0.12.0 REQUIRED CONFIG)
+  find_package(rexglue 0.13.1 REQUIRED CONFIG)
 endif ()
 rexglue_project(Daytona OUTPUT_DIR generated/default)
 
