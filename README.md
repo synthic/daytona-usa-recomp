@@ -23,8 +23,8 @@ SHA-256: db2381451a15a4e537154712213a0309e9ddc33d20bdc03421d80c9939893cef
 
 1. Confirm your package file is valid by verifying the hash value matches the one above.
 2. Download the latest release and extract it into a folder.
-3. Place the package file at the path above relative to the game executable, or extract the package file into a folder named `assets` using [XBLA-Extract](https://github.com/ryzendew/XBLA-Extract).
-4. Run `Daytona.exe`.
+3. In the game folder, place the package file at the path above, or extract it into a folder named `assets` using [XBLA-Extract](https://github.com/ryzendew/XBLA-Extract).
+4. Run `Daytona`.
 
 ### Controls
 
