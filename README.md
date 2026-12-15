@@ -21,9 +21,9 @@ SHA-256: db2381451a15a4e537154712213a0309e9ddc33d20bdc03421d80c9939893cef
 
 ### Installation
 
-1. Confirm your package file is valid by verifying the hash value matches the one above.
-2. Download the latest release and extract it into a folder.
-3. In the game folder, place the package file at the path above, or extract it into a folder named `assets` using [XBLA-Extract](https://github.com/ryzendew/XBLA-Extract).
+1. Download the latest release and extract it into a folder.
+2. Verify your package file using the hash in the above package details.
+3. In the game folder, copy or move the package file to the exact path in the package details. Alternatively, if you have already extracted the assets from it, place them into a folder named `assets`.
 4. Run `Daytona`.
 
 ### Controls
@@ -81,7 +81,7 @@ resolution = '2520x1080'
 
 1. Install the [ReXGlue SDK](https://docs.rexglue.com/getting-started).
 2. Clone the repository.
-3. Extract the package file into a folder named `assets` and verify that it contains `default.xex`.
+3. Extract the package file into a folder named `assets` using `rexglue vfs dump`.
 4. Run the following commands based on your platform.
 
 ### Windows
