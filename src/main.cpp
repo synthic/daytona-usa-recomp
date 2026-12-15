@@ -22,7 +22,7 @@ class DaytonaApp : public rex::app::TitleApp {
 
     if (std::filesystem::exists(rex::platform::GetExecutableFolder() / stfs_path)) {
       REX_TRY_VOID(title.game_root.Set("{app.root}" / stfs_path));
-    } else {
+    } else if (std::filesystem::exists(rex::platform::GetExecutableFolder() / "assets")) {
       REX_TRY_VOID(title.game_root.Set("{app.root}/assets"));
     }
 
